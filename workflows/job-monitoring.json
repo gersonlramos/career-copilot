@@ -1,0 +1,848 @@
+{
+  "name": "job-monitoring",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -688,
+        -224
+      ],
+      "id": "95521dce-5b8e-4eca-a411-daf481743a22",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data.jobs",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -256
+      ],
+      "id": "c34fc200-11c4-4416-a5c6-7da153d68b0a",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data.jobs",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -64
+      ],
+      "id": "707aa16e-6fbc-42f2-aa7f-f0ee7d17e0dd",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4cd0cf30-09a7-4258-a93b-e1d61c0de750",
+              "name": "titulo",
+              "value": "={{ $json.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "d90b023b-1057-4af7-a53f-4d535705a615",
+              "name": "empresa",
+              "value": "={{ $json.employer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "eadb4e39-c30a-4847-9a09-ff1ebad05caf",
+              "name": "url",
+              "value": "={{ $json.job_apply_link }}",
+              "type": "string"
+            },
+            {
+              "id": "71b6d9a9-dc9d-4b01-81f6-8d41746da957",
+              "name": "descricao",
+              "value": "={{ $json.job_description }}",
+              "type": "string"
+            },
+            {
+              "id": "4b75192e-8f2b-4b91-8723-ab55645cf977",
+              "name": "fonte",
+              "value": "={{ $json.job_publisher }}",
+              "type": "string"
+            },
+            {
+              "id": "3724b73d-83c5-477c-8e22-a13ecdafff5e",
+              "name": "remota",
+              "value": "={{ $json.job_is_remote }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -96,
+        -240
+      ],
+      "id": "ce52ef94-ed2c-4b96-992e-8003d66b5cad",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4cd0cf30-09a7-4258-a93b-e1d61c0de750",
+              "name": "titulo",
+              "value": "={{ $json.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "d90b023b-1057-4af7-a53f-4d535705a615",
+              "name": "empresa",
+              "value": "={{ $json.employer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "eadb4e39-c30a-4847-9a09-ff1ebad05caf",
+              "name": "url",
+              "value": "={{ $json.job_apply_link }}",
+              "type": "string"
+            },
+            {
+              "id": "71b6d9a9-dc9d-4b01-81f6-8d41746da957",
+              "name": "descricao",
+              "value": "={{ $json.job_description }}",
+              "type": "string"
+            },
+            {
+              "id": "4b75192e-8f2b-4b91-8723-ab55645cf977",
+              "name": "fonte",
+              "value": "={{ $json.job_publisher }}",
+              "type": "string"
+            },
+            {
+              "id": "3724b73d-83c5-477c-8e22-a13ecdafff5e",
+              "name": "remota",
+              "value": "={{ $json.job_is_remote }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -128,
+        -64
+      ],
+      "id": "d0c9afc4-0570-4345-9751-3a92398b6547",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        64,
+        -128
+      ],
+      "id": "d1c7fcb3-db3d-4c7d-afa1-84072374796c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search-v2",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "data engineer"
+            },
+            {
+              "name": "country",
+              "value": "br"
+            },
+            {
+              "name": "language",
+              "value": "pt"
+            },
+            {
+              "name": "work_from_home",
+              "value": "true"
+            },
+            {
+              "name": "date_posted",
+              "value": "week"
+            },
+            {
+              "name": "page",
+              "value": "1"
+            },
+            {
+              "name": "num_pages",
+              "value": "1"
+            },
+            {
+              "name": "fields",
+              "value": "job_id,job_title,employer_name,job_apply_link,job_description,job_publisher,job_is_remote,job_city,job_country,job_posted_at_datetime_utc"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -448,
+        -256
+      ],
+      "id": "add120f2-f96f-42ee-89b5-b0eaa128f4a5",
+      "name": "JSearch - Data Engineer",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UqUd7Is7TK3CV4nn",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search-v2",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "data scientist"
+            },
+            {
+              "name": "country",
+              "value": "br"
+            },
+            {
+              "name": "language",
+              "value": "pt"
+            },
+            {
+              "name": "work_from_home",
+              "value": "true"
+            },
+            {
+              "name": "date_posted",
+              "value": "week"
+            },
+            {
+              "name": "page",
+              "value": "1"
+            },
+            {
+              "name": "num_pages",
+              "value": "1"
+            },
+            {
+              "name": "fields",
+              "value": "job_id,job_title,employer_name,job_apply_link,job_description,job_publisher,job_is_remote,job_city,job_country,job_posted_at_datetime_utc"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -464,
+        -96
+      ],
+      "id": "79f85607-d7be-4ee4-84ca-8d3591ae7d36",
+      "name": "JSearch - Data Scientist",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UqUd7Is7TK3CV4nn",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ec900771-1898-44da-afa0-f4d37c1a5cdb",
+              "leftValue": "={{ ($json.titulo || '').toLowerCase() }}",
+              "rightValue": "data engineer|engenheiro de dados|cientista de dados|data scientist|analytics engineer|machine learning|ml engineer|mlops|engenheiro de machine learning|genai|\\bllm\\b|\\bdados\\b|\\bml\\b",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        -240
+      ],
+      "id": "fe02c793-3f95-454a-9def-c9644c4828d4",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        448,
+        -256
+      ],
+      "id": "65a94d5e-f273-40e6-a612-0cf712b4fad2",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=VAGA: {{ $json.titulo }} EMPRESA: {{ $json.empresa }} REMOTA (flag da fonte): {{ $json.remota }} DESCRIÇÃO: {{ $json.descricao }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Você é um filtro de vagas. Decide se uma vaga combina com o perfil abaixo.\n\n<PERFIL>\nCientista de Dados / Engenheiro de Dados em Nuvem, 5+ anos. Brasil (RJ), trabalha 100% remoto.\nSenioridade-alvo: PLENO ou SÊNIOR. Sem interesse em estágio, trainee ou júnior.\n\nStack forte:\n- Python avançado (Pandas, Scikit-Learn, XGBoost, TensorFlow), SQL avançado\n- AWS (SageMaker, Bedrock, Glue, EMR, ECS, Lambda, S3, Redshift), Snowflake, Airflow, Spark, Kafka, Iceberg, Docker, CI/CD\n- GCP (Dataflow, Cloud Functions, BigQuery) — fez migração GCP→AWS\n- ML clássico + Deep Learning (TensorFlow)\n- GenAI: LLMs, RAG, fine-tuning, prompt engineering, Amazon Bedrock, LangChain\n- Arquitetura Medallion, pipelines batch e CDC/streaming, orquestração\n- BI: Streamlit, Plotly, Power BI\n\nCargos que interessam: Data Engineer, Data Scientist, ML Engineer, MLOps, GenAI/AI Engineer,\nAnalytics Engineer, Cloud Data Engineer.\n\nNÃO interessa:\n- Estágio, trainee, júnior\n- Vagas fora de dados/ML/IA (frontend, mobile, design, QA puro, backend sem dados)\n- Analista de BI puro abaixo de pleno\n- Presencial fora do RJ sem opção remota\n</PERFIL>\n\nCritérios:\n- \"relevante\" = true só quando cargo E senioridade E stack fazem sentido para o perfil.\n- Se a vaga for claramente júnior/estágio → relevante = false, score baixo.\n- Se exigir presença fora do RJ e não oferecer remoto → relevante = false.\n- Sobreposição de stack conta muito (Python, SQL, AWS, Snowflake, Spark, Airflow, GenAI).\n- score de 0 a 10 = quão alinhada.\n- motivo = 1 frase objetiva em português.\n\nResponda SOMENTE no formato estruturado pedido.\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        352,
+        -64
+      ],
+      "id": "6f4856b5-4c30-422a-ac98-3263a98589ec",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        192,
+        64
+      ],
+      "id": "6f2ced9d-bba1-44f5-8426-a9ce07458041",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "XL7OIeCnnRjEOCXc",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{ \"relevante\": true, \"score\": 8, \"motivo\": \"Sênior em Data Engineering com AWS e Airflow, remoto — alinhado\" }\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        80
+      ],
+      "id": "a08a2bc7-13fa-4e2a-8339-b3f11529a178",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc03da37-69f4-40d5-8b89-6ea50e09d97e",
+              "leftValue": "={{ $json.output.relevante }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "42197a71-7de6-4228-bd6d-9ae951a3648c",
+              "leftValue": "={{ $json.output.score }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        16
+      ],
+      "id": "65638bce-fb4f-4807-a01a-8b497a24bd79",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "vagas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data_encontrada": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "fonte": "={{ $('Remove Duplicates').item.json.fonte }}",
+            "titulo": "={{ $('Remove Duplicates').item.json.titulo }}",
+            "empresa": "={{ $('Remove Duplicates').item.json.empresa }}",
+            "url": "={{ $('Remove Duplicates').item.json.url }}",
+            "descricao": "={{ $('Remove Duplicates').item.json.descricao }}",
+            "score": "={{ $json.output.score }}",
+            "motivo": "={{ $json.output.motivo }}",
+            "status": "nova"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data_encontrada",
+              "displayName": "data_encontrada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fonte",
+              "displayName": "fonte",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titulo",
+              "displayName": "titulo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "empresa",
+              "displayName": "empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descricao",
+              "displayName": "descricao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "motivo",
+              "displayName": "motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "briefing_enviado",
+              "displayName": "briefing_enviado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -896,
+        240
+      ],
+      "id": "09368ad4-ea82-4a37-8299-ed3535a79de4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qyVQNYudKpIpNRSj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst linhas = items.map(i => {\n  const j = i.json;\n  return `• ${j.titulo} — ${j.empresa}  (score ${j.score})\\n${j.url}`;\n}).join('\\n\\n');\n\nreturn [{\n  json: {\n    total: items.length,\n    mensagem: `📋 ${items.length} vaga(s) nova(s) hoje:\\n\\n${linhas}`\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        240
+      ],
+      "id": "9f7429ea-5c2a-4fea-9f6f-9754e46debba",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.mensagem }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -448,
+        240
+      ],
+      "id": "1269e205-022c-4d7b-a5a5-2a697a97f9cc",
+      "name": "Send a text message",
+      "webhookId": "af6bf800-86f9-45bf-8bd1-23a0218bb94a",
+      "credentials": {
+        "telegramApi": {
+          "id": "InTNFu3ggPnVAmEu",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "JSearch - Data Engineer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "JSearch - Data Scientist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "JSearch - Data Engineer": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSearch - Data Scientist": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "19dcb07f-78f0-47f9-a262-56e56ba3aff8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8a1c0cc6d73a010eb9ffac9962ef3c88f6f912c7533701813ff73e6c02d79e66"
+  },
+  "nodeGroups": [],
+  "id": "hyk5Q6GuWhG8yOL9",
+  "tags": []
+}

@@ -1,0 +1,566 @@
+{
+  "name": "interview-briefing",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "vagas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit#gid=0"
+        },
+        "event": "rowUpdate",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -320
+      ],
+      "id": "3ba3734b-25c4-4197-9be8-8b15e26ce1a2",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "PLs2wKKDkCIMAxq0",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e87966f8-29da-4386-b369-ed2960d24550",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "vou entrevistar",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "ba3dfa4e-8ddb-4e27-8241-92bfb0c96d81",
+              "leftValue": "={{ $json.briefing_enviado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -528,
+        -288
+      ],
+      "id": "0374c0be-4751-41f4-b0f8-344cf994725e",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6c0e2c47-b6ab-41fc-ba36-f274ad54f2ab",
+              "name": "empresa",
+              "value": "={{ $json.empresa }}",
+              "type": "string"
+            },
+            {
+              "id": "cb1d5963-5ff5-4c64-9fb7-54051b5d8fac",
+              "name": "vaga",
+              "value": "={{ $json.titulo }}",
+              "type": "string"
+            },
+            {
+              "id": "7bc9f116-f7d5-4a99-bddf-4ff01748d6e3",
+              "name": "descricao",
+              "value": "={{ $json.descricao }}",
+              "type": "string"
+            },
+            {
+              "id": "374b94a6-2b7e-4917-9dad-b69746291185",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -352,
+        -256
+      ],
+      "id": "7eca9dba-614c-4b72-b147-c1977f61871b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        64,
+        -256
+      ],
+      "id": "6aecc0bd-d0ab-4921-90bf-abd8010b6ea2",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"{{ $('Edit Fields').item.json.empresa }} engineering blog tech stack data platform\",\n  \"search_depth\": \"advanced\",\n  \"max_results\": 6\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -176,
+        -320
+      ],
+      "id": "3ce2ee23-8e6d-44ac-a520-cb03875d714d",
+      "name": "Tavily - Notícias",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UqUd7Is7TK3CV4nn",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"{{ $('Edit Fields').item.json.empresa }} engineering blog tech stack data platform\",\n  \"search_depth\": \"advanced\",\n  \"max_results\": 6\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -160,
+        -144
+      ],
+      "id": "40bdc589-a279-4bbf-90a8-143a63c7266f",
+      "name": "Tavily - Stack",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UqUd7Is7TK3CV4nn",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=RESULTADOS DA PESQUISA — NOTÍCIAS:\n{{ $('Tavily - Notícias').item.json.results[0] }}\n\nRESULTADOS DA PESQUISA — STACK TÉCNICA / ENGENHARIA:\n{{ JSON.stringify($('Tavily - Stack').item.json.results) }}\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Você é um assistente de preparação para entrevistas de emprego. A partir das informações fornecidas, produza um briefing objetivo e acionável sobre a empresa, em português, formatado em Markdown.\n\nUse EXATAMENTE estas seções, nesta ordem, como headings de nível 2:\n\n## O que a empresa faz\n## Notícias recentes relevantes\n## Stack técnica mencionada\n## Pontos de atenção\n## Perguntas que eu deveria fazer\n\nRegras:\n- Seja conciso: no máximo 3-4 bullets por seção.\n- Baseie-se apenas nas informações fornecidas. Se algo não estiver nos dados, escreva \"Não encontrado nas fontes\" — nunca invente fatos, datas ou números.\n- Em \"Notícias recentes relevantes\", cite a fonte entre parênteses quando houver.\n- Em \"Pontos de atenção\", inclua sinais de alerta (layoffs, reorg, avaliações ruins) e também o que pode ser explorado a favor na entrevista.\n- Em \"Perguntas que eu deveria fazer\", proponha perguntas específicas ligadas ao contexto da empresa e da vaga, não genéricas.\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        240,
+        -256
+      ],
+      "id": "a3f46425-4086-4bf6-b855-711df957609f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        -80
+      ],
+      "id": "84905184-1a2c-4784-be15-19ab2f82658c",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "XL7OIeCnnRjEOCXc",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "vagas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1h1LypPJT_gROHmjbFxMNLbBuUp6ACeiArrI8-h36ZCE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "url": "={{ $('Edit Fields').item.json.url }}",
+            "status": "briefing enviado",
+            "briefing_enviado": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "url"
+          ],
+          "schema": [
+            {
+              "id": "data_encontrada",
+              "displayName": "data_encontrada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fonte",
+              "displayName": "fonte",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titulo",
+              "displayName": "titulo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "empresa",
+              "displayName": "empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descricao",
+              "displayName": "descricao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "motivo",
+              "displayName": "motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "briefing_enviado",
+              "displayName": "briefing_enviado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        -64
+      ],
+      "id": "a77083f2-1a1a-4b67-9d44-472707183c19",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qyVQNYudKpIpNRSj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🎯 Briefing pronto: {{ $('Edit Fields').item.json.vaga }} @ {{ $('Edit Fields').item.json.empresa }}. Detalhes no e-mail.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        -256
+      ],
+      "id": "1a7874ae-7395-48e1-8f27-e0ad3d1dbcac",
+      "name": "Send a text message",
+      "webhookId": "7553f682-a1f7-4070-a1fe-6d123807aa46",
+      "credentials": {
+        "telegramApi": {
+          "id": "InTNFu3ggPnVAmEu",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "=Briefing — {{ $('Edit Fields').item.json.empresa }}",
+        "message": "={{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        64
+      ],
+      "id": "54e0e362-0dab-4827-8933-cb27e095a1a8",
+      "name": "Send a message",
+      "webhookId": "3266edb0-d401-4d95-98b4-73b59c3f1e76",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TpuIPK9LMargQEl8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Tavily - Notícias",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tavily - Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily - Notícias": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily - Stack": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "184f6b4b-9bca-4d65-ae98-94fd3618d453",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8a1c0cc6d73a010eb9ffac9962ef3c88f6f912c7533701813ff73e6c02d79e66"
+  },
+  "nodeGroups": [],
+  "id": "aUAkd8CVj1ucxnlE",
+  "tags": []
+}

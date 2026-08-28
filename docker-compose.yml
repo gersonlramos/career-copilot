@@ -1,0 +1,25 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      # Fuso usado pelo Schedule Trigger (cron) e por expressões de data
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - TZ=America/Sao_Paulo
+      # Necessário para acessar via http://localhost (sem HTTPS)
+      - N8N_SECURE_COOKIE=false
+      # Task runners (recomendado nas versões recentes)
+      - N8N_RUNNERS_ENABLED=true
+      # URL base usada para montar as redirect URIs de OAuth
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      # Volume nomeado: workflows e credentials persistem entre `down`/`up`
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
