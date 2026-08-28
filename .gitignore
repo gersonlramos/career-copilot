@@ -1,2 +1,19 @@
-# Ignore venv
-venv/
+# Segredos — nunca commitar
+.env
+*.local.json
+credentials.json
+client_secret*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# N8N (se algum dia exportar o data dir)
+.n8n/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
