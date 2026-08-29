@@ -147,8 +147,26 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "{\n  \"query\": \"{{ $('Edit Fields').item.json.empresa }} engineering blog tech stack data platform\",\n  \"search_depth\": \"advanced\",\n  \"max_results\": 6\n}\n",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $('Edit Fields').item.json.empresa }} notícias recentes 2026 funding"
+            },
+            {
+              "name": "search_depth",
+              "value": "advanced"
+            },
+            {
+              "name": "max_results",
+              "value": "6"
+            },
+            {
+              "name": "topic",
+              "value": "news"
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -173,8 +191,22 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "{\n  \"query\": \"{{ $('Edit Fields').item.json.empresa }} engineering blog tech stack data platform\",\n  \"search_depth\": \"advanced\",\n  \"max_results\": 6\n}\n",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $('Edit Fields').item.json.empresa }} engineering blog tech stack"
+            },
+            {
+              "name": "search_depth",
+              "value": "advanced"
+            },
+            {
+              "name": "max_results",
+              "value": "6"
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -555,7 +587,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "184f6b4b-9bca-4d65-ae98-94fd3618d453",
+  "versionId": "fdc1b804-6f35-46e5-a39c-80cce2a31b92",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "8a1c0cc6d73a010eb9ffac9962ef3c88f6f912c7533701813ff73e6c02d79e66"
