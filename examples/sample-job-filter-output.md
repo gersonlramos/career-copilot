@@ -1,33 +1,49 @@
 # Exemplo — saída do filtro de relevância (Parte 1)
 
-> Output do node `Basic LLM Chain` + `Structured Output Parser` do workflow `job-monitoring`.
-> Substituir pelos dados de uma execução real antes de subir ao GitHub.
+Execução real do workflow `job-monitoring`. A vaga bruta vem da JSearch (LinkedIn como
+publisher), passa pela normalização (`Edit Fields`) e chega ao node `Basic LLM Chain`
++ `Structured Output Parser`, que classifica usando o perfil de
+[`../workflows/perfil-filtro.md`](../workflows/perfil-filtro.md) como contexto.
 
-## Entrada (vaga bruta)
+---
+
+## Entrada (vaga normalizada)
 
 | Campo | Valor |
 |---|---|
-| titulo | Senior Data Engineer |
-| empresa | Exemplo Corp |
-| fonte | We Work Remotely |
-| url | https://example.com/jobs/123 |
-| descricao | (texto completo da vaga) |
+| titulo | Principal Data Engineer - Remote - Latin America |
+| empresa | FullStack |
+| fonte | LinkedIn |
+| remota | true |
+| url | https://br.linkedin.com/jobs/view/principal-data-engineer-remote-latin-america-at-fullstack-4436436198 |
 
-## Contexto fornecido ao LLM
+**Trecho da descrição:**
 
-Currículo resumido: Data Engineer com foco em pipelines Python/AWS, experiência com
-Spark, dbt e GenAI aplicada...
+> 7+ years of professional software or data engineering experience. (…) Extensive experience
+> building, maintaining, and scaling large-scale distributed systems and data infrastructures
+> in production. (…) Track record of designing, modeling, and optimizing complex backend data
+> structures and pipelines (SQL and NoSQL). (…) Ability to create and maintain continuous
+> integration and delivery of applications. (…) 100% remote work.
 
-## Saída (estruturada)
+---
+
+## Saída (estruturada, validada pelo Structured Output Parser)
 
 ```json
 {
   "relevante": true,
   "score": 8,
-  "motivo": "Stack alinhada (Python, AWS, dbt). Menciona projetos de GenAI, que é meu foco atual. Nível sênior compatível. Ponto fraco: exige on-call rotativo."
+  "motivo": "Vaga sênior (Principal) de Data Engineer 100% remota para América Latina, alinhada com a stack de pipelines distribuídos, cloud e CI/CD, exigindo 7+ anos — perfil atende com folga."
 }
 ```
 
+---
+
 ## Decisão do workflow
 
-`score >= 7` → grava na planilha `vagas` com `status = nova` e dispara resumo no Telegram.
+`relevante == true` **e** `score >= 7` → o node `Filter` deixa passar → `Google Sheets`
+grava a linha com `status = nova`, `score = 8` e o `motivo` acima → entra no resumo do
+Telegram do dia.
+
+Vagas de estágio, júnior ou fora de dados/ML recebem `relevante: false` (ou `score` baixo)
+e são descartadas antes de chegar na planilha.

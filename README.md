@@ -79,4 +79,4 @@ Passo a passo completo (credenciais, planilha, import dos workflows): [`docs/set
 - [x] v1 — workflow de briefing (Parte 2)
 - [x] v2 — workflow de monitoramento (Parte 1)
 - [x] Diagrama e prints do canvas
-- [ ] Exemplos reais em `examples/`
+- [x] Exemplos reais em `examples/`
