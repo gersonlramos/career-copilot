@@ -18,23 +18,21 @@ esforço.
 
 ## Arquitetura
 
-```
-┌─────────────── Parte 1: Monitoramento (agendado, 8h) ───────────────┐
-│  Schedule → Fontes (RSS/API) → Normaliza → Dedup → Filtro LLM       │
-│  (currículo como contexto) → Google Sheets (status = "nova")        │
-└────────────────────────────────────────────────────────────────────┘
-                                │
-                   Google Sheets  (estado compartilhado)
-                                │   eu marco status = "vou entrevistar"
-                                ▼
-┌─────────────── Parte 2: Briefing (sob demanda) ─────────────────────┐
-│  Sheets Trigger → Pesquisa empresa (Tavily) → Síntese LLM →         │
-│  Telegram (alerta) + Gmail (briefing) → Sheets (status atualizado)  │
-└────────────────────────────────────────────────────────────────────┘
-```
+![Fluxo completo](assets/structure_flow_chart.png)
 
 Os dois workflows são **desacoplados**: a Parte 1 só escreve na planilha; a Parte 2 reage a
 edições nela. Isso mantém cada parte simples e testável isoladamente.
+Fonte do diagrama: [`docs/architecture.md`](docs/architecture.md).
+
+### Canvas no N8N
+
+**job-monitoring** (Parte 1)
+
+![Canvas job-monitoring](assets/job-monitoring.png)
+
+**interview-briefing** (Parte 2)
+
+![Canvas interview-briefing](assets/interview-briefing.png)
 
 ## Decisões técnicas
 
@@ -64,10 +62,13 @@ Passo a passo completo (credenciais, planilha, import dos workflows): [`docs/set
 ├── .env.example                 # checklist de chaves/credenciais
 ├── workflows/
 │   ├── job-monitoring.json       # export do workflow de monitoramento
-│   └── interview-briefing.json   # export do workflow de briefing
+│   ├── interview-briefing.json   # export do workflow de briefing
+│   └── perfil-filtro.md          # perfil usado como contexto no filtro LLM
+├── assets/                       # diagrama + prints do canvas
 ├── docs/
-│   ├── architecture.png          # diagrama do fluxo completo
-│   └── setup-guide.md
+│   ├── architecture.md           # fonte do diagrama (Mermaid)
+│   ├── build-guide.md            # montagem node a node
+│   └── setup-guide.md            # Docker, credenciais, import
 └── examples/
     ├── sample-job-filter-output.md   # vaga classificada pelo filtro
     └── sample-briefing.md            # briefing gerado
@@ -77,5 +78,5 @@ Passo a passo completo (credenciais, planilha, import dos workflows): [`docs/set
 
 - [x] v1 — workflow de briefing (Parte 2)
 - [x] v2 — workflow de monitoramento (Parte 1)
-- [ ] Diagrama `architecture.png` e prints do canvas
+- [x] Diagrama e prints do canvas
 - [ ] Exemplos reais em `examples/`
